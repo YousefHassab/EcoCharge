@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mappa Colonnine - EcoCharge</title>
+    <base href="/">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; }
+        #header { background: #f8f9fa; padding: 15px; border-bottom: 1px solid #ddd; }
+        #map { height: 85vh; width: 100%; }
+        .legend { position: absolute; bottom: 20px; right: 20px; background: white; padding: 10px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.2); z-index: 1000; }
+        .legend-item { display: flex; align-items: center; margin: 5px 0; }
+        .legend-color { width: 20px; height: 20px; border-radius: 50%; margin-right: 10px; }
+        .green { background-color: green; }
+        .red { background-color: red; }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <h1>🗺️ Mappa Colonnine di Ricarica</h1>
+        <a href="/">← Torna alla Home</a>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="legend">
+        <h4>Legenda</h4>
+        <div class="legend-item">
+            <div class="legend-color green"></div>
+            <span>Colonnina Libera</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color red"></div>
+            <span>Colonnina Occupata</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Inizializza la mappa (centro Milano)
+        const map = L.map('map').setView([45.4642, 9.1900], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Carica colonnine dall'API
+        async function loadColonnine() {
+            try {
+                const response = await fetch('/colonnine');
+                const colonnine = await response.json();
+                
+                colonnine.forEach(col => {
+                    const marker = L.marker([col.coordinate.lat, col.coordinate.lng]).addTo(map);
+                    marker.bindPopup(`
+                        <b>${col.nome}</b><br>
+                        <strong>Indirizzo:</strong> ${col.indirizzo}<br>
+                        <strong>Quartiere:</strong> ${col.quartiere}<br>
+                        <strong>Stato:</strong> ${col.stato === 'libera' ? '🟢 LIBERA' : '🔴 OCCUPATA'}<br>
+                        <strong>Potenza:</strong> ${col.potenza} kW<br>
+                        <strong>Tipo:</strong> ${col.tipo}
+                    `);
+                });
+            } catch (error) {
+                console.error('Errore caricamento colonnine:', error);
+            }
+        }
+
+        loadColonnine();
+    </script>
+</body>
+</html>

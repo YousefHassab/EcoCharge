@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - EcoCharge</title>
+    <base href="/">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .navbar { background: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { display: inline-block; padding: 10px 15px; margin: 5px; text-decoration: none; background: #007bff; color: white; border-radius: 4px; }
+        .form-panel { background: #e8f4fd; padding: 20px; margin: 20px 0; border-radius: 8px; max-width: 500px; }
+        input, select { width: 100%; padding: 8px; margin: 5px 0; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>✏️ Modifica Utente - EcoCharge</h1>
+        <a href="/admin/utenti" class="btn">← Torna all'elenco</a>
+        <a href="/admin/dashboard" class="btn">🏠 Dashboard</a>
+    </div>
+
+    <div class="form-panel">
+        <h2>Modifica: <%= utente.nome %></h2>
+        <form action="/admin/utenti/<%= utente.id %>/edit" method="POST">
+            <div>
+                <label>Nome:</label>
+                <input type="text" name="nome" value="<%= utente.nome %>" required>
+            </div>
+            <div>
+                <label>Email:</label>
+                <input type="email" name="email" value="<%= utente.email %>" required>
+            </div>
+            <div>
+                <label>Ruolo:</label>
+                <select name="ruolo" required>
+                    <option value="user" <%= utente.ruolo === 'user' ? 'selected' : '' %>>Utente</option>
+                    <option value="admin" <%= utente.ruolo === 'admin' ? 'selected' : '' %>>Amministratore</option>
+                </select>
+            </div>
+            <button type="submit" class="btn" style="margin-top: 15px;">💾 Salva Modifiche</button>
+        </form>
+    </div>
+</body>
+</html>

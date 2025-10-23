@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - EcoCharge</title>
+    <base href="/">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .navbar { background: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { display: inline-block; padding: 10px 15px; margin: 5px; text-decoration: none; background: #007bff; color: white; border-radius: 4px; }
+        .form-panel { background: #e8f4fd; padding: 20px; margin: 20px 0; border-radius: 8px; max-width: 600px; }
+        input, select { width: 100%; padding: 8px; margin: 5px 0; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>✏️ Modifica Colonnina - EcoCharge</h1>
+        <a href="/admin/colonnine" class="btn">← Torna all'elenco</a>
+        <a href="/admin/dashboard" class="btn">🏠 Dashboard</a>
+    </div>
+
+    <div class="form-panel">
+        <h2>Modifica: <%= colonnina.nome %></h2>
+        <form action="/admin/colonnine/<%= colonnina.id %>/edit" method="POST">
+            <div>
+                <label>Nome:</label>
+                <input type="text" name="nome" value="<%= colonnina.nome %>" required>
+            </div>
+            <div>
+                <label>Indirizzo:</label>
+                <input type="text" name="indirizzo" value="<%= colonnina.indirizzo %>" required>
+            </div>
+            <div>
+                <label>Quartiere:</label>
+                <input type="text" name="quartiere" value="<%= colonnina.quartiere %>" required>
+            </div>
+            <div>
+                <label>Potenza (kW):</label>
+                <input type="number" name="potenza" value="<%= colonnina.potenza %>" required>
+            </div>
+            <div>
+                <label>Tipo:</label>
+                <select name="tipo" required>
+                    <option value="AC" <%= colonnina.tipo === 'AC' ? 'selected' : '' %>>AC</option>
+                    <option value="DC" <%= colonnina.tipo === 'DC' ? 'selected' : '' %>>DC</option>
+                </select>
+            </div>
+            <div>
+                <label>Coordinate Lat:</label>
+                <input type="number" step="any" name="lat" value="<%= colonnina.coordinate.lat %>" required>
+            </div>
+            <div>
+                <label>Coordinate Lng:</label>
+                <input type="number" step="any" name="lng" value="<%= colonnina.coordinate.lng %>" required>
+            </div>
+            <button type="submit" class="btn" style="margin-top: 15px;">💾 Salva Modifiche</button>
+        </form>
+    </div>
+</body>
+</html>

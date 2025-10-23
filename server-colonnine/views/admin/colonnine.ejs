@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Colonnine - EcoCharge</title>
+    <base href="/">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .navbar { background: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { display: inline-block; padding: 10px 15px; margin: 5px; text-decoration: none; background: #007bff; color: white; border-radius: 4px; }
+        .btn-success { background: #28a745; }
+        .btn-danger { background: #dc3545; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f8f9fa; }
+        .form-panel { background: #e8f4fd; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        input, select { width: 100%; padding: 8px; margin: 5px 0; border: 1px solid #ccc; border-radius: 4px; }
+        .success-message { background: #d4edda; color: #155724; padding: 10px; border-radius: 4px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>�� Gestione Colonnine - EcoCharge</h1>
+        <a href="/admin/dashboard" class="btn">← Dashboard</a>
+        <a href="/" class="btn">🏠 Home</a>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+        <div class="success-message">
+            ✅ <%= success %>
+        </div>
+    <% } %>
+
+    <div class="form-panel">
+        <h2>➕ Aggiungi Nuova Colonnina</h2>
+        <form action="/admin/colonnine" method="POST">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <label>Nome:</label>
+                    <input type="text" name="nome" required>
+                </div>
+                <div>
+                    <label>Indirizzo:</label>
+                    <input type="text" name="indirizzo" required>
+                </div>
+                <div>
+                    <label>Quartiere:</label>
+                    <input type="text" name="quartiere" required>
+                </div>
+                <div>
+                    <label>Potenza (kW):</label>
+                    <input type="number" name="potenza" required>
+                </div>
+                <div>
+                    <label>Tipo:</label>
+                    <select name="tipo" required>
+                        <option value="AC">AC</option>
+                        <option value="DC">DC</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Coordinate Lat:</label>
+                    <input type="number" step="any" name="lat" value="45.4642" required>
+                </div>
+                <div>
+                    <label>Coordinate Lng:</label>
+                    <input type="number" step="any" name="lng" value="9.1900" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success" style="margin-top: 15px;">Aggiungi Colonnina</button>
+        </form>
+    </div>
+
+    <h2>📋 Elenco Colonnine</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Indirizzo</th>
+                <th>Quartiere</th>
+                <th>Potenza</th>
+                <th>Tipo</th>
+                <th>Stato</th>
+                <th>Azioni</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (colonnine && colonnine.length > 0) { %>
+                <% colonnine.forEach(function(colonnina) { %>
+                    <tr>
+                        <td><%= colonnina.nome %></td>
+                        <td><%= colonnina.indirizzo %></td>
+                        <td><%= colonnina.quartiere %></td>
+                        <td><%= colonnina.potenza %> kW</td>
+                        <td><%= colonnina.tipo %></td>
+                        <td>
+                            <% if (colonnina.stato === 'libera') { %>
+                                <span style="color: green;">�� Libera</span>
+                            <% } else { %>
+                                <span style="color: red;">🔴 Occupata</span>
+                            <% } %>
+                        </td>
+                        <td>
+                            <a href="/admin/colonnine/<%= colonnina.id %>/edit" class="btn">✏️ Modifica</a>
+                            <form action="/admin/colonnine/<%= colonnina.id %>/delete" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Sei sicuro di voler eliminare questa colonnina?')">🗑️ Elimina</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            <% } else { %>
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 20px;">
+                        Nessuna colonnina trovata.
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</body>
+</html>

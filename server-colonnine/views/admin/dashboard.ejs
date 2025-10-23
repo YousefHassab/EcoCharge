@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <base href="/">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .navbar { background: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { display: inline-block; padding: 10px 15px; margin: 5px; text-decoration: none; background: #007bff; color: white; border-radius: 4px; }
+        .btn:hover { background: #0056b3; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 4px solid #007bff; }
+        .admin-panel { background: #e8f4fd; padding: 20px; margin: 20px 0; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🔧 Dashboard Amministratore - EcoCharge</h1>
+        <p>Benvenuto, <strong><%= user.nome %></strong>! 
+           <a href="/" class="btn">🏠 Home</a>
+           <a href="/auth/logout" class="btn">🚪 Logout</a>
+        </p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>📊 Colonnine Totali</h3>
+            <p style="font-size: 2em; margin: 10px 0;">12</p>
+            <small>4 libere • 8 occupate</small>
+        </div>
+        <div class="stat-card">
+            <h3>👥 Utenti Registrati</h3>
+            <p style="font-size: 2em; margin: 10px 0;">47</p>
+            <small>45 utenti • 2 admin</small>
+        </div>
+        <div class="stat-card">
+            <h3>⚡ Ricariche Oggi</h3>
+            <p style="font-size: 2em; margin: 10px 0;">23</p>
+            <small>15 completate • 8 in corso</small>
+        </div>
+        <div class="stat-card">
+            <h3>💰 Ricavi Oggi</h3>
+            <p style="font-size: 2em; margin: 10px 0;">€156,80</p>
+            <small>+12% rispetto a ieri</small>
+        </div>
+    </div>
+
+    <div class="admin-panel">
+        <h2>🔧 Azioni Rapide</h2>
+        <div>
+            <a href="/admin/colonnine" class="btn">➕ Aggiungi Colonnina</a>
+            <a href="/admin/utenti" class="btn">👥 Gestisci Utenti</a>
+            <a href="/admin/statistiche" class="btn">📈 Statistiche Dettagliate</a>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <h3>📋 Ultime Prenotazioni</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f8f9fa;">
+                    <th style="padding: 10px; border: 1px solid #ddd;">Utente</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Colonnina</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Inizio</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Stato</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Mario Rossi</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Colonnina Centro</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">10:30</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; color: green;">● In corso</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Laura Bianchi</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Colonnina Stazione</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">09:15</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; color: blue;">● Completata</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

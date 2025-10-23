@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - EcoCharge</title>
+    <base href="/">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .navbar { background: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { display: inline-block; padding: 10px 15px; margin: 5px; text-decoration: none; background: #007bff; color: white; border-radius: 4px; }
+        .profile-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 500px; }
+        .admin-badge { background: #dc3545; color: white; padding: 5px 10px; border-radius: 12px; }
+        .user-badge { background: #28a745; color: white; padding: 5px 10px; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>👤 Dettaglio Utente - EcoCharge</h1>
+        <a href="/admin/utenti" class="btn">← Torna all'elenco</a>
+        <a href="/admin/dashboard" class="btn">🏠 Dashboard</a>
+    </div>
+
+    <div class="profile-card">
+        <h2><%= utente.nome %></h2>
+        <p><strong>ID:</strong> <%= utente.id %></p>
+        <p><strong>Email:</strong> <%= utente.email %></p>
+        <p><strong>Ruolo:</strong> 
+            <span class="<%= utente.ruolo === 'admin' ? 'admin-badge' : 'user-badge' %>">
+                <%= utente.ruolo.toUpperCase() %>
+            </span>
+        </p>
+        <p><strong>Data Registrazione:</strong> <%= utente.dataRegistrazione %></p>
+        <p><strong>Prenotazioni Totali:</strong> <%= utente.prenotazioni %></p>
+        
+        <div style="margin-top: 20px;">
+            <a href="/admin/utenti/<%= utente.id %>/edit" class="btn">✏️ Modifica Utente</a>
+            <a href="/admin/utenti" class="btn">📋 Elenco Utenti</a>
+        </div>
+    </div>
+</body>
+</html>

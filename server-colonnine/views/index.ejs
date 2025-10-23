@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <base href="/">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .navbar { background: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { display: inline-block; padding: 10px 15px; margin: 5px; text-decoration: none; background: #007bff; color: white; border-radius: 4px; }
+        .btn:hover { background: #0056b3; }
+        .admin-panel { background: #e8f4fd; padding: 15px; margin: 20px 0; border-radius: 8px; border-left: 4px solid #007bff; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🔌 EcoCharge - Colonnine di Ricarica</h1>
+        <% if (user) { %>
+            <p>Benvenuto, <strong><%= user.nome %></strong>! 
+               <a href="/users/dashboard" class="btn">Dashboard</a>
+               <a href="/auth/logout" class="btn">Logout</a>
+            </p>
+        <% } else { %>
+            <a href="/auth/login" class="btn">Login</a>
+        <% } %>
+    </div>
+
+    <h2>Servizi Disponibili</h2>
+    
+    <div>
+        <a href="/colonnine/mappa" class="btn">🗺️ Mappa Colonnine</a>
+        <a href="/colonnine" class="btn">📋 Lista Colonnine (JSON)</a>
+    </div>
+
+    <% if (user && user.ruolo === 'admin') { %>
+        <div class="admin-panel">
+            <h3>🔧 Area Amministratore</h3>
+            <a href="/admin/dashboard" class="btn">Dashboard Admin</a>
+            <a href="/admin/colonnine" class="btn">Gestione Colonnine</a>
+            <a href="/admin/utenti" class="btn">Gestione Utenti</a>
+            <a href="/admin/statistiche" class="btn">Statistiche</a>
+        </div>
+    <% } %>
+
+    <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+        <h3>📊 Test Routes</h3>
+        <a href="/test" class="btn">Test API</a>
+        <a href="/auth/login" class="btn">Test Login</a>
+    </div>
+
+    <script>
+        // Debug: mostra l'URL corrente
+        console.log('Current URL:', window.location.href);
+        console.log('Current path:', window.location.pathname);
+    </script>
+</body>
+</html>

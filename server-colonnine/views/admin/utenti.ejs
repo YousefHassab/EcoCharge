@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Utenti - EcoCharge</title>
+    <base href="/">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .navbar { background: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { display: inline-block; padding: 10px 15px; margin: 5px; text-decoration: none; background: #007bff; color: white; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f8f9fa; }
+        .admin-badge { background: #dc3545; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; }
+        .user-badge { background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; }
+        .success-message { background: #d4edda; color: #155724; padding: 10px; border-radius: 4px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>👥 Gestione Utenti - EcoCharge</h1>
+        <a href="/admin/dashboard" class="btn">← Dashboard</a>
+        <a href="/" class="btn">🏠 Home</a>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+        <div class="success-message">
+            ✅ <%= success %>
+        </div>
+    <% } %>
+
+    <h2>📊 Elenco Utenti Registrati</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Ruolo</th>
+                <th>Data Registrazione</th>
+                <th>Prenotazioni</th>
+                <th>Azioni</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (utenti && utenti.length > 0) { %>
+                <% utenti.forEach(function(utente) { %>
+                    <tr>
+                        <td><%= utente.id %></td>
+                        <td><%= utente.nome %></td>
+                        <td><%= utente.email %></td>
+                        <td>
+                            <% if (utente.ruolo === 'admin') { %>
+                                <span class="admin-badge">ADMIN</span>
+                            <% } else { %>
+                                <span class="user-badge">USER</span>
+                            <% } %>
+                        </td>
+                        <td><%= utente.dataRegistrazione %></td>
+                        <td><%= utente.prenotazioni %></td>
+                        <td>
+                            <a href="/admin/utenti/<%= utente.id %>" class="btn">👀 Dettagli</a>
+                            <a href="/admin/utenti/<%= utente.id %>/edit" class="btn">✏️ Modifica</a>
+                            <% if (utente.ruolo !== 'admin') { %>
+                                <form action="/admin/utenti/<%= utente.id %>/delete" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn" style="background: #dc3545;" onclick="return confirm('Sei sicuro di voler eliminare questo utente?')">🗑️ Elimina</button>
+                                </form>
+                            <% } %>
+                        </td>
+                    </tr>
+                <% }); %>
+            <% } else { %>
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 20px;">
+                        Nessun utente trovato.
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</body>
+</html>

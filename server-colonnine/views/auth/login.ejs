@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EcoCharge</title>
+    <base href="/">
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 100px auto; padding: 20px; }
+        .login-form { border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .error { color: red; margin: 10px 0; }
+        .test-accounts { background: #f8f9fa; padding: 15px; margin: 20px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔌 EcoCharge - Login</h1>
+    
+    <% if (error) { %>
+        <div class="error"><%= error %></div>
+    <% } %>
+    
+    <div class="login-form">
+        <form action="/auth/login" method="POST">
+            <div>
+                <label>Email:</label>
+                <input type="email" name="email" required>
+            </div>
+            <div>
+                <label>Password:</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit">Accedi</button>
+        </form>
+    </div>
+
+    <div class="test-accounts">
+        <h3>Account di Test:</h3>
+        <p><strong>Admin:</strong> admin@ecocharge.com / admin</p>
+        <p><strong>Utente:</strong> user@test.com / user</p>
+    </div>
+
+    <p style="text-align: center; margin-top: 20px;">
+        <a href="/">← Torna alla Home</a>
+    </p>
+</body>
+</html>
